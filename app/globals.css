@@ -1,26 +1,257 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-page: #faf7f2;
+  --bg-surface: #fdfbf7;
+  --bg-elevated: #f1ece2;
+  --bg-modal: #fcf9f4;
+  --text-primary: #262320;
+  --text-secondary: #5c554c;
+  --text-muted: #857c70;
+  --border-subtle: rgba(38, 35, 32, 0.1);
+  --border-strong: rgba(38, 35, 32, 0.22);
+  --accent: #8c4f3e;
+  --accent-hover: #733e30;
+  --accent-soft: rgba(140, 79, 62, 0.1);
+  --heart-active: #b24a42;
+  --heart-soft: rgba(178, 74, 66, 0.1);
+  --nav-bg: rgba(250, 247, 242, 0.88);
+  --backdrop: rgba(28, 25, 22, 0.48);
+  --shadow-card: 0 1px 2px rgba(38, 35, 32, 0.04),
+    0 10px 26px -18px rgba(38, 35, 32, 0.14);
+  --shadow-card-hover: 0 4px 12px rgba(38, 35, 32, 0.06),
+    0 22px 38px -20px rgba(38, 35, 32, 0.18);
+  --shadow-modal: 0 24px 64px -20px rgba(28, 24, 20, 0.28),
+    0 2px 6px rgba(28, 24, 20, 0.06);
+  --grain-opacity: 0.028;
+
+  /* Subtle literary mood dot colors */
+  --mood-unsent: #a65c52;
+  --mood-stories: #4e6b7c;
+  --mood-midnight: #5b587a;
+  --mood-hope: #a87b3d;
+  --mood-lessons: #566e53;
+  --mood-love: #b05c68;
+  --mood-friendship: #a97a49;
+  --mood-quotes: #786985;
+  --quote-surface: #f7f1e6;
+}
+
+[data-theme="midnight"] {
+  --bg-page: #12141c;
+  --bg-surface: #181b25;
+  --bg-elevated: #202431;
+  --bg-modal: #161923;
+  --text-primary: #eae6df;
+  --text-secondary: #b6b0a6;
+  --text-muted: #848079;
+  --border-subtle: rgba(234, 230, 223, 0.1);
+  --border-strong: rgba(234, 230, 223, 0.22);
+  --accent: #d4a383;
+  --accent-hover: #e2b79b;
+  --accent-soft: rgba(212, 163, 131, 0.12);
+  --heart-active: #de8078;
+  --heart-soft: rgba(222, 128, 120, 0.14);
+  --nav-bg: rgba(18, 20, 28, 0.86);
+  --backdrop: rgba(6, 7, 11, 0.74);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28),
+    0 12px 30px -18px rgba(0, 0, 0, 0.58);
+  --shadow-card-hover: 0 6px 18px rgba(0, 0, 0, 0.36),
+    0 24px 44px -22px rgba(0, 0, 0, 0.68);
+  --shadow-modal: 0 28px 72px -18px rgba(0, 0, 0, 0.72),
+    0 2px 8px rgba(0, 0, 0, 0.36);
+  --grain-opacity: 0.022;
+
+  --mood-unsent: #d48c82;
+  --mood-stories: #89abc0;
+  --mood-midnight: #a19ec7;
+  --mood-hope: #d9b171;
+  --mood-lessons: #90b08a;
+  --mood-love: #df949f;
+  --mood-friendship: #dfb482;
+  --mood-quotes: #baa9c7;
+  --quote-surface: #1b1e2b;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), "Newsreader", Georgia, Cambria, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  transition: background-color 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  overflow-x: hidden;
+}
+
+/* Smooth theme transition on paper surfaces */
+.theme-transition {
+  transition: background-color 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Subtle organic paper grain overlay */
+.paper-grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Gentle modal and card entrance animations */
+@keyframes modalBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPaperIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes letterRiseIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heartPulse {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.24);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-backdrop {
+  animation: modalBackdropIn 360ms ease-out both;
+}
+
+.animate-modal-paper {
+  animation: modalPaperIn 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-letter-rise {
+  animation: letterRiseIn 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-heart-pulse {
+  animation: heartPulse 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes mapPinPulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.72;
+  }
+  70% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+@keyframes arcDashDrift {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.animate-map-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mapPinPulse 2.6s ease-out infinite;
+}
+
+.animate-arc-drift {
+  animation: arcDashDrift 3.6s linear infinite;
+}
+
+/* Drift reveal transition */
+@keyframes driftReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.994);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-drift-reveal {
+  animation: driftReveal 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Refined focus ring */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+svg g[role="button"]:focus-visible {
+  outline: none;
+}
+
+/* Selection tone matching archival ink */
+::selection {
+  background-color: var(--accent-soft);
+  color: var(--text-primary);
+}
+
+/* Subtle horizontal scroll hide for mobile filter strip */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle custom scrollbar inside modals */
+.modal-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.modal-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.modal-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--border-strong);
+  border-radius: 9999px;
 }
